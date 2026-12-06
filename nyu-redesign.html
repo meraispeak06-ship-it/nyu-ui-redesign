@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New York University</title>
+  <style>
+    :root {
+      --nyu-purple: #57068c;
+      --nyu-purple-dark: #38035c;
+      --nyu-purple-soft: #f4ecfa;
+      --bg: #ffffff;
+      --surface: #f8f7fa;
+      --text: #141118;
+      --muted: #55505e;
+      --border: #e4e0ea;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Unified Two-Tier Top Header */
+    .top-utility {
+      background: #23192d;
+      color: #e9e4f0;
+      font-size: 0.82rem;
+      padding: 0.5rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .top-utility a,
+    .top-utility select {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .top-utility select {
+      background: #382947;
+      padding: 0.25rem 0.6rem;
+      border-radius: 5px;
+    }
+
+    .top-utility-group {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .main-nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 0.95rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nyu-mark {
+      background: var(--nyu-purple);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      padding: 0.45rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--nyu-purple);
+    }
+
+    .btn-apply-top {
+      background: var(--nyu-purple);
+      color: #ffffff !important;
+      padding: 0.55rem 1.05rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .btn-apply-top:hover {
+      background: var(--nyu-purple-dark);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(125deg, var(--nyu-purple-dark) 0%, var(--nyu-purple) 70%, #7412b5 100%);
+      color: #ffffff;
+      padding: 4rem 6%;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 700px;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: #efe7f7;
+      font-size: 1.05rem;
+      max-width: 600px;
+    }
+
+    /* Sections */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.5rem 6%;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Campus Switcher & Scannable Deadlines */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.25rem;
+      border-radius: 8px;
+      gap: 0.25rem;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: var(--nyu-purple);
+      color: #ffffff;
+    }
+
+    .deadlines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .deadline-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--nyu-purple);
+      border-radius: 10px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+    }
+
+    .date-badge {
+      display: inline-block;
+      background: var(--nyu-purple-soft);
+      color: var(--nyu-purple);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+    }
+
+    .deadline-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .deadline-card ul {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    /* High-contrast CTA (WCAG AA) */
+    .btn-dark {
+      width: 100%;
+      background: #141118;
+      color: #ffffff;
+      border: none;
+      padding: 0.72rem 1rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-dark:hover {
+      background: var(--nyu-purple-dark);
+    }
+
+    /* Academic Programs */
+    .programs-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+    }
+
+    .pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.85rem 0 1.1rem;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--nyu-purple);
+      color: #ffffff;
+      border-color: var(--nyu-purple);
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .program-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .program-card .campus-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--nyu-purple);
+      margin-bottom: 0.25rem;
+    }
+
+    .program-card h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .program-card p {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* Global Campuses */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 6%;
+    }
+
+    .campus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .campus-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .campus-banner {
+      padding: 1.1rem 1.2rem;
+      color: #ffffff;
+      background: var(--nyu-purple);
+    }
+
+    .campus-banner.ad { background: #0f6e66; }
+    .campus-banner.sh { background: #9c3614; }
+    .campus-banner.global { background: #263b7a; }
+
+    .campus-banner span {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.9;
+      margin-bottom: 0.25rem;
+    }
+
+    .campus-banner h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .campus-content {
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      flex: 1;
+    }
+
+    .campus-content ul {
+      list-style: disc;
+      padding-left: 1.15rem;
+      font-size: 0.87rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .campus-link {
+      margin-top: auto;
+      background: var(--nyu-purple-soft);
+      color: var(--nyu-purple);
+      border: none;
+      padding: 0.6rem 0.85rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .campus-link:hover {
+      background: var(--nyu-purple);
+      color: #ffffff;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 17, 24, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-bg.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 440px;
+      width: 100%;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .modal-box h3 {
+      color: var(--nyu-purple);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-box p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    footer {
+      background: #23192d;
+      color: #d8d1e2;
+      padding: 1.5rem 6%;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-utility">
+    <div class="top-utility-group">
+      <a href="#campuses">Campuses</a>
+      <a href="#programs">Directory</a>
+    </div>
+    <div class="top-utility-group">
+      <label for="infoFor">Info For</label>
+      <select id="infoFor">
+        <option>Prospective Students</option>
+        <option>Current Students</option>
+        <option>Faculty &amp; Staff</option>
+        <option>Alumni</option>
+      </select>
+      <a href="#" onclick="openModal('NYUHome Sign In', 'Student, faculty, and applicant portal.'); return false;">Log In</a>
+    </div>
+  </div>
+
+  <header class="main-nav">
+    <a href="#" class="brand">
+      <span class="nyu-mark">NYU</span>
+      <span class="brand-name">NEW YORK UNIVERSITY</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#programs">Academics</a>
+      <a href="#deadlines">Admissions</a>
+      <a href="#campuses">Global Campuses</a>
+      <a href="#campuses">Research</a>
+      <a href="#campuses">About</a>
+      <a href="#deadlines" class="btn-apply-top">Apply Now</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>New York University</h1>
+      <p>Degree programs, admissions deadlines, and global campuses across New York City, Abu Dhabi, and Shanghai.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="container" id="deadlines">
+      <div class="section-head">
+        <h2>Application Deadlines</h2>
+        <div class="segmented" role="tablist">
+          <button class="active" onclick="setCampus('NYC', this)">New York City</button>
+          <button onclick="setCampus('Abu Dhabi', this)">Abu Dhabi</button>
+          <button onclick="setCampus('Shanghai', this)">Shanghai</button>
+        </div>
+      </div>
+
+      <div class="deadlines-grid" id="deadlinesGrid"></div>
+
+      <div class="programs-box" id="programs">
+        <strong>Academic Programs</strong>
+        <div class="pills">
+          <button class="pill active" onclick="setCategory('All', this)">All</button>
+          <button class="pill" onclick="setCategory('Engineering', this)">Engineering &amp; CS</button>
+          <button class="pill" onclick="setCategory('Arts', this)">Arts &amp; Media</button>
+          <button class="pill" onclick="setCategory('Business', this)">Business &amp; Policy</button>
+        </div>
+        <div class="programs-grid" id="programsGrid"></div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section class="container" id="campuses">
+      <div class="section-head">
+        <h2>In and of the World</h2>
+        <div class="segmented">
+          <button class="active" onclick="setCampusFilter('all', this)">All Sites</button>
+          <button onclick="setCampusFilter('degree', this)">Degree Campuses</button>
+          <button onclick="setCampusFilter('study', this)">Study Sites</button>
+        </div>
+      </div>
+      <div class="campus-grid" id="campusGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>New York University</span>
+    <span>New York • Abu Dhabi • Shanghai</span>
+  </footer>
+
+  <div class="modal-bg" id="modalBg" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <button class="btn-dark" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const deadlines = {
+      NYC: [
+        { round: "Early Decision I", date: "November 1", points: ["Binding admission plan", "Decisions released December 15", "CSS Profile due November 15"] },
+        { round: "Early Decision II", date: "January 1", points: ["Binding admission plan", "Decisions released February 15", "CSS Profile due January 15"] },
+        { round: "Regular Decision", date: "January 5", points: ["Non-binding admission plan", "Decisions released April 1", "Reply deadline May 1"] }
+      ],
+      "Abu Dhabi": [
+        { round: "Early Decision I", date: "November 1", points: ["Binding admission plan", "Saadiyat Island campus", "Decisions released December 15"] },
+        { round: "Early Decision II", date: "January 1", points: ["Binding admission plan", "Decisions released February 15", "CSS Profile due January 15"] },
+        { round: "Regular Decision", date: "January 5", points: ["Non-binding admission plan", "Decisions released April 1", "Reply deadline May 1"] }
+      ],
+      Shanghai: [
+        { round: "Early Decision I", date: "November 1", points: ["Binding admission plan", "Pudong campus", "Decisions released December 15"] },
+        { round: "Early Decision II", date: "January 1", points: ["Binding admission plan", "Decisions released February 15", "CSS Profile due January 15"] },
+        { round: "Regular Decision", date: "January 5", points: ["Non-binding admission plan", "Decisions released April 1", "Reply deadline May 1"] }
+      ]
+    };
+
+    const programs = [
+      { title: "Computer Science & Engineering", cat: "Engineering", campus: "NYC • Abu Dhabi • Shanghai", note: "B.S. degree track" },
+      { title: "Interactive Media Arts", cat: "Arts", campus: "NYC • Abu Dhabi • Shanghai", note: "B.S. degree track" },
+      { title: "Business & Political Economy", cat: "Business", campus: "NYC • London • Shanghai", note: "B.S. degree track" },
+      { title: "Electrical & Computer Engineering", cat: "Engineering", campus: "NYC • Abu Dhabi", note: "B.S. degree track" }
+    ];
+
+    const campuses = [
+      { name: "New York City", type: "degree", label: "Degree Campus", cls: "", bullets: ["Washington Square & Brooklyn", "10+ undergraduate schools", "Full degree programs"], btn: "View NYC Campus" },
+      { name: "Abu Dhabi", type: "degree", label: "Degree Campus", cls: "ad", bullets: ["Saadiyat Island residential campus", "26 majors across disciplines", "Global student body"], btn: "View Abu Dhabi Campus" },
+      { name: "Shanghai", type: "degree", label: "Degree Campus", cls: "sh", bullets: ["Pudong academic campus", "Sino-US joint research university", "19 undergraduate majors"], btn: "View Shanghai Campus" },
+      { name: "Washington, DC & Global Sites", type: "study", label: "Study Site", cls: "global", bullets: ["Semester-away & urban workshops", "DC, Buenos Aires, Berlin, London", "Transferable academic credit"], btn: "View Global Sites" }
+    ];
+
+    let activeCampus = "NYC";
+
+    function setCampus(campus, el) {
+      activeCampus = campus;
+      el.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      renderDeadlines();
+    }
+
+    function renderDeadlines() {
+      document.getElementById("deadlinesGrid").innerHTML = deadlines[activeCampus].map(d => `
+        <div class="deadline-card">
+          <div>
+            <span class="date-badge">${d.date}</span>
+            <h3>${d.round}</h3>
+            <ul>${d.points.map(p => `<li>${p}</li>`).join("")}</ul>
+          </div>
+          <button class="btn-dark" onclick="openModal('${activeCampus} — ${d.round}', 'Application deadline: ${d.date}. Common Application checklist for NYU ${activeCampus}.')">
+            How to Apply
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function setCategory(cat, el) {
+      el.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      const list = cat === "All" ? programs : programs.filter(p => p.cat === cat);
+      document.getElementById("programsGrid").innerHTML = list.map(p => `
+        <div class="program-card">
+          <div class="campus-tag">${p.campus}</div>
+          <h4>${p.title}</h4>
+          <p>${p.note}</p>
+        </div>
+      `).join("");
+    }
+
+    function setCampusFilter(type, el) {
+      el.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      const list = type === "all" ? campuses : campuses.filter(c => c.type === type);
+      document.getElementById("campusGrid").innerHTML = list.map(c => `
+        <div class="campus-card">
+          <div class="campus-banner ${c.cls}">
+            <span>${c.label}</span>
+            <h3>${c.name}</h3>
+          </div>
+          <div class="campus-content">
+            <ul>${c.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+            <button class="campus-link" onclick="openModal('${c.name}', '${c.bullets.join(' • ')}')">${c.btn} →</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openModal(title, text) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalText").textContent = text;
+      document.getElementById("modalBg").classList.add("active");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBg").classList.remove("active");
+    }
+
+    renderDeadlines();
+    setCategory("All", document.querySelector(".pill"));
+    setCampusFilter("all", document.querySelectorAll(".segmented")[1].querySelector("button"));
+  </script>
+</body>
+</html>
